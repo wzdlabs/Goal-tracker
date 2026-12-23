@@ -40,7 +40,7 @@ function download(data: Data) {
   )
   const a = document.createElement('a')
   a.href = url
-  a.download = 'Orbit-' + data.year + '-backup.json'
+  a.download = 'Goal-Planner-' + data.year + '-backup.json'
   document.body.append(a)
   a.click()
   a.remove()
@@ -381,7 +381,7 @@ export function Dialogs({ modal, close, data, filter, q, notify, save }: Props) 
       content = (
         <>
           <p>
-            Orbit divides the total remaining by your monthly savings and rounds up to the next full
+            The planner divides the total remaining by your monthly savings and rounds up to the next full
             month. The estimate starts today and excludes interest.
           </p>
           <Currency label="Monthly savings ($)" name="monthly" amount={data.monthly} />
@@ -481,7 +481,7 @@ export function Dialogs({ modal, close, data, filter, q, notify, save }: Props) 
                   ask('import')
                   fail('')
                 } catch {
-                  fail('Invalid Orbit backup. Your planner has not been changed.')
+                  fail('Invalid planner backup. Your planner has not been changed.')
                 }
               }}
             />

@@ -160,6 +160,15 @@ footer,
   font-weight: 695;
   letter-spacing: -1.2px;
 }
+.brand span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.utilities,
+nav {
+  flex-shrink: 0;
+}
 .brand svg,
 .mint {
   color: var(--mint);

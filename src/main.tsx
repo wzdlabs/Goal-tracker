@@ -114,7 +114,7 @@ function App() {
     } catch {
       setError(true)
     }
-    document.title = data.year + ' Goal Planner · Orbit'
+    document.title = data.year + ' Goal Planner'
   }, [data, blocked])
   useEffect(() => {
     const check = () => setToday(dateKey(new Date()))
@@ -179,7 +179,7 @@ function App() {
         <div className="wrap topbar">
           <button className="brand" onClick={() => go('overview')}>
             <Logo />
-            Orbit
+            <span>Hey {data.name.trim().split(/\s+/)[0]}</span>
           </button>
           <nav>
             {nav.map(([key, title, Icon]) => (

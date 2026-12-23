@@ -8,6 +8,15 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('h1')).toHaveText('2027 Goal Planner')
 })
+test('greets the user by first name and remembers profile edits', async ({ page }) => {
+  await button(page, 'Edit profile').click()
+  await page.getByLabel('Display name').fill('Sam Taylor')
+  await inDialog(page, 'Save changes').click()
+  await expect(page.locator('.brand')).toHaveText('Hey Sam')
+  await page.reload()
+  await expect(page.locator('.brand')).toHaveText('Hey Sam')
+  await expect(page.locator('.profile')).toHaveText('ST')
+})
 test('goals, roadmap, status, and filters', async ({ page }) => {
   const ring = page.getByRole('progressbar')
   await expect(ring).toHaveAttribute('aria-valuenow', '48')
