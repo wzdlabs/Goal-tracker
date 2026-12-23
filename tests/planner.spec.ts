@@ -18,6 +18,23 @@ test('greets the user by first name and remembers profile edits', async ({ page 
   await expect(page.locator('h1')).toContainText(/Good (morning|afternoon|evening), Sam /)
   await expect(page.locator('.profile')).toHaveText('ST')
 })
+test('updates prior sample profiles without losing progress', async ({ page }) => {
+  const expected = await page.locator('h1').textContent()
+  for (const name of ['Alex', 'Alex Morgan']) {
+    await page.evaluate((name) => {
+      const key = 'orbit.planner.v1'
+      const data = JSON.parse(localStorage.getItem(key)!)
+      delete data.profileVersion
+      localStorage.setItem(
+        key,
+        JSON.stringify({ ...data, name, greetingReady: true, notes: 'Keep these notes' }),
+      )
+    }, name)
+    await page.reload()
+    await expect(page.locator('h1')).toHaveText(expected!)
+    await expect(page.getByLabel('Notes')).toHaveValue('Keep these notes')
+  }
+})
 test('greeting changes with local time', async ({ page }) => {
   for (const [hour, period] of [
     [9, 'morning'],

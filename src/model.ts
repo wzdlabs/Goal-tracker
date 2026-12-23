@@ -1,5 +1,5 @@
 export const KEY = 'orbit.planner.v1'
-const defaultName = import.meta.env.VITE_DISPLAY_NAME?.trim().slice(0, 50) || 'Alex'
+const defaultName = import.meta.env.VITE_DISPLAY_NAME?.trim().slice(0, 50) || 'Guest'
 export const colors = ['#5aebbe', '#b698ff', '#68acff', '#ff8d91', '#ffc265']
 export const statuses = ['Not started', 'Working on it', 'Achieved']
 export const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2)
@@ -27,7 +27,7 @@ export type Win = { id: string; title: string; date: string }
 export type Goal = { title: string; score: number; icon: number }
 export type Data = {
   version: 1
-  greetingReady?: boolean
+  profileVersion?: number
   name: string
   year: number
   goals: Goal[]
@@ -74,7 +74,7 @@ export function example(): Data {
   return {
     version: 1,
     name: defaultName,
-    greetingReady: true,
+    profileVersion: 2,
     year: 2027,
     goals: ['Career', 'Finances', 'Business', 'Health', 'Personal'].map((title, icon) => ({
       title,
@@ -178,12 +178,12 @@ export function decode(raw: string): Data {
     typeof x.notes === 'string'
   )
     // Replace the previous sample profile only once, preserving personalized profiles.
-    return x.greetingReady === true
+    return x.profileVersion === 2
       ? x
       : {
           ...x,
-          greetingReady: true,
-          name: x.name === 'Alex Morgan' ? defaultName : x.name,
+          profileVersion: 2,
+          name: ['Alex', 'Alex Morgan'].includes(x.name.trim()) ? defaultName : x.name,
         }
   throw Error('Invalid planner data')
 }
