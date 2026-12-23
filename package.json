@@ -1,0 +1,29 @@
+{
+  "name": "goal-dashboard",
+  "version": "1.0.0",
+  "description": "Orbit — a local-first goal, savings and wellness planner.",
+  "scripts": {
+    "test": "playwright test",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node package.mjs",
+    "format": "prettier --write src tests *.ts *.mjs index.html"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "1.60.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "private": true
+}

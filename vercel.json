@@ -1,0 +1,12 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "functions": {
+    "api/planner.js": { "includeFiles": "dist/index.html" }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/api/planner" },
+    { "source": "/index.html", "destination": "/api/planner" }
+  ]
+}
