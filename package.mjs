@@ -9,4 +9,4 @@ const licensed = html.replace(
   '<script type="text/plain" id="third-party-licenses">' + notices.join('\n') + '</script></body>',
 )
 await writeFile('dist/index.html', licensed)
-await writeFile('Orbit Goal Planner.html', licensed)
+await writeFile('Goal Tracker.html', licensed)

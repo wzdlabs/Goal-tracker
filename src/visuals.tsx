@@ -58,17 +58,15 @@ export const accountNames = [
 export function Logo() {
   return (
     <svg width="37" height="37" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-      <circle cx="20" cy="20" r="14.4" stroke="currentColor" strokeWidth="3.3" />
-      <ellipse
-        cx="20"
-        cy="20"
-        rx="21"
-        ry="6.2"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        transform="rotate(-40 20 20)"
-      />
-      <circle cx="34" cy="8" r="3.9" fill="currentColor" stroke="#0c0e11" strokeWidth="1.5" />
+      <g stroke="currentColor">
+        <path
+          d="M25 5a16 16 0 1 0 10 10M24 12a9 9 0 1 0 4 4M19 21 30 10M30 10V6l5-4v4h4l-5 4Z"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx="19" cy="21" r="2.4" fill="currentColor" stroke="none" />
+      </g>
     </svg>
   )
 }

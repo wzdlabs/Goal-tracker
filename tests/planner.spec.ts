@@ -6,16 +6,28 @@ const dialog = (page: Page) => page.getByRole('dialog')
 const inDialog = (page: Page, name: string) => dialog(page).getByRole('button', { name, exact: true })
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('h1')).toHaveText('2027 Goal Planner')
+  await expect(page.locator('.brand')).toHaveText('Goal Tracker')
+  await expect(page.locator('.date')).toContainText('2027 Goal Planner')
 })
 test('greets the user by first name and remembers profile edits', async ({ page }) => {
   await button(page, 'Edit profile').click()
   await page.getByLabel('Display name').fill('Sam Taylor')
   await inDialog(page, 'Save changes').click()
-  await expect(page.locator('.brand')).toHaveText('Hey Sam')
+  await expect(page.locator('h1')).toContainText(/Good (morning|afternoon|evening), Sam /)
   await page.reload()
-  await expect(page.locator('.brand')).toHaveText('Hey Sam')
+  await expect(page.locator('h1')).toContainText(/Good (morning|afternoon|evening), Sam /)
   await expect(page.locator('.profile')).toHaveText('ST')
+})
+test('greeting changes with local time', async ({ page }) => {
+  for (const [hour, period] of [
+    [9, 'morning'],
+    [12, 'afternoon'],
+    [18, 'evening'],
+  ] as const) {
+    await page.clock.setFixedTime(new Date(2027, 4, 6, hour).getTime())
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+    await expect(page.locator('h1')).toContainText('Good ' + period + ',')
+  }
 })
 test('goals, roadmap, status, and filters', async ({ page }) => {
   const ring = page.getByRole('progressbar')
@@ -128,7 +140,7 @@ test('JSON round trip, validation and clear', async ({ page }) => {
   await upload.setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: raw })
   await inDialog(page, 'Restore backup').click()
   await page.reload()
-  await expect(page.locator('h1')).toContainText('2028')
+  await expect(page.locator('.date')).toContainText('2028')
   await expect(page.locator('.step')).toHaveCount(7)
 })
 test('standalone HTML works offline', async ({ page }) => {

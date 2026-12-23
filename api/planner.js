@@ -24,7 +24,7 @@ button{cursor:pointer;background:#66ebc3;color:#08251d;border:0;font-weight:640}
 p{color:#ff9b9b;font-size:14px;line-height:1.45;margin:0 0 18px}
 </style></head>
 <body><main><header><svg width="37" height="37" viewBox="0 0 40 40" fill="none" stroke="#66ebc3" aria-hidden="true">
-<circle cx="20" cy="20" r="14.4" stroke-width="3.3"/><ellipse cx="20" cy="20" rx="21" ry="6.2" stroke-width="2.5" transform="rotate(-40 20 20)"/><circle cx="34" cy="8" r="3.9" fill="#66ebc3" stroke="#15181e" stroke-width="1.5"/></svg>Goal Planner</header>
+<path d="M25 5a16 16 0 1 0 10 10M24 12a9 9 0 1 0 4 4M19 21 30 10M30 10V6l5-4v4h4l-5 4Z" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="21" r="2.4" fill="#66ebc3" stroke="none"/></svg>Goal Tracker</header>
 <h1>Unlock your planner</h1>
 <form method="post" action="/">
 <label for="password">Password</label>

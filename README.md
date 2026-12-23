@@ -1,10 +1,10 @@
 # Goal tracker
 
-Open **Orbit Goal Planner.html** in a browser to use the planner. The single file includes the app, font and icons. It needs no account or network connection after opening. On a tablet or phone, use a browser that runs the HTML, or serve the built file from a static website. A file preview may only show a static page.
+Open **Goal Tracker.html** in a browser to use the planner. The single file includes the app, font and icons. It needs no account or network connection after opening. On a tablet or phone, use a browser that runs the HTML, or serve the built file from a static website. A file preview may only show a static page.
 
 ## Personalize your planner
 
-- Open **Backup & settings** with the gear. Set your display name and planner year. Changing the year moves the roadmap dates. Your dated habits, water entries and wins keep their original dates.
+- Open **Backup & settings** with the gear. Set your display name and planner year. The heading greets you by first name using your device’s local time. Changing the year moves the roadmap dates. Your dated habits, water entries and wins keep their original dates.
 - Use **Clear planner data** to remove all examples before you start. It also removes any personal entries you’ve made, so export first if needed. Your profile and goal names stay.
 - Use **Edit goals** to rename the five areas and choose icons. Tap a jar to filter the roadmap. A step's due date determines its quarter.
 - Each tap on a step's checkbox cycles between not started, working on it and achieved. Each achieved step earns 100 XP. Only achieved steps count toward the overall percentage and the fill of a goal jar.

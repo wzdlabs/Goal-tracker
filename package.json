@@ -1,7 +1,7 @@
 {
   "name": "goal-dashboard",
   "version": "1.0.0",
-  "description": "Orbit — a local-first goal, savings and wellness planner.",
+  "description": "A local-first goal, savings and wellness planner.",
   "scripts": {
     "test": "playwright test",
     "dev": "vite",

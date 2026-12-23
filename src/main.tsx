@@ -66,6 +66,11 @@ const initial = load()
 const tint = (i: number) => ({ '--tone': colors[i] }) as CSSProperties
 const longDay = (d: Date) =>
   d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
+function greeting(hour: number) {
+  if (hour < 12) return ['Good morning', '☀️']
+  if (hour < 18) return ['Good afternoon', '👋']
+  return ['Good evening', '🌙']
+}
 function App() {
   const [data, setData] = useState(initial.data)
   const [error, setError] = useState(initial.error)
@@ -73,7 +78,10 @@ function App() {
   const [modal, open] = useState<Modal | null>(null)
   const [toast, notice] = useState('')
   const [active, setActive] = useState('overview')
-  const [today, setToday] = useState(dateKey(new Date()))
+  const [clock, setClock] = useState(() => new Date())
+  const today = dateKey(clock)
+  const [salutation, emoji] = greeting(clock.getHours())
+  const firstName = data.name.trim().split(/\s+/)[0]
   const [offset, setOffset] = useState(0)
   const [q, setQ] = useState(1)
   const [filter, setFilter] = useState(-1)
@@ -114,10 +122,17 @@ function App() {
     } catch {
       setError(true)
     }
-    document.title = data.year + ' Goal Planner'
+    document.title = 'Goal Tracker · ' + data.year
   }, [data, blocked])
   useEffect(() => {
-    const check = () => setToday(dateKey(new Date()))
+    const check = () => {
+      const current = new Date()
+      setClock((previous) =>
+        previous.getHours() !== current.getHours() || dateKey(previous) !== dateKey(current)
+          ? current
+          : previous,
+      )
+    }
     window.addEventListener('focus', check)
     const t = setInterval(check, 15000)
     const scroll = () => {
@@ -179,7 +194,7 @@ function App() {
         <div className="wrap topbar">
           <button className="brand" onClick={() => go('overview')}>
             <Logo />
-            <span>Hey {data.name.trim().split(/\s+/)[0]}</span>
+            <span>Goal Tracker</span>
           </button>
           <nav>
             {nav.map(([key, title, Icon]) => (
@@ -232,17 +247,22 @@ function App() {
           </button>
         )}
         <div className="pagehead">
-          <h1>{data.year} Goal Planner</h1>
-          <div className="actions">
-            <span className="date">
-              <CalendarDays size={17} />
-              {longDay(now)}
-            </span>
-            <button className="primary" onClick={() => editStep()}>
-              <Plus size={19} />
-              Add step
-            </button>
+          <div className="welcome">
+            <h1>
+              {salutation}, {firstName} <span aria-hidden="true">{emoji}</span>
+            </h1>
+            <div className="date">
+              <time dateTime={today}>
+                <CalendarDays size={16} />
+                {longDay(now)}
+              </time>
+              <span>{data.year} Goal Planner</span>
+            </div>
           </div>
+          <button className="primary" aria-label="Add step" onClick={() => editStep()}>
+            <Plus size={19} />
+            <span>Add step</span>
+          </button>
         </div>
         <div className="dashboard">
           <section className="progress">
